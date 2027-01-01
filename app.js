@@ -9,14 +9,16 @@ const gate=by('gate'), home=by('home'), card=by('card'), panel=by('panel'), leaf
 const hint=by('hint'), files=by('files'), stage=by('stage'), slide=by('slide');
 const sky=$('canvas'), ctx=sky.getContext('2d');
 function stars(){
+  let seed=1729;
+  const starRandom=()=>((seed=seed*16807%2147483647)/2147483647);
   const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,2,Math.sqrt(6000000/(w*h)));
   sky.width=w*r;sky.height=h*r;ctx.scale(r,r);
   for(let i=0;i<Math.min(2600,w*h/1680);i++){
-    const x=Math.random()*w,y=Math.random()*h;
-    ctx.fillStyle='rgba(255,221,231,'+(.12+.7*Math.random())+')';
-    ctx.beginPath();ctx.arc(x,y,.19+Math.random()*.72,0,Math.PI*2);ctx.fill();
+    const x=starRandom()*w,y=starRandom()*h;
+    ctx.fillStyle='rgba(255,221,231,'+(.12+.7*starRandom())+')';
+    ctx.beginPath();ctx.arc(x,y,.19+starRandom()*.72,0,Math.PI*2);ctx.fill();
     if(i%27===0){
-      const size=2+Math.random()*4;
+      const size=2+starRandom()*4;
       ctx.save();ctx.translate(x,y);ctx.scale(size,size);
       ctx.beginPath();ctx.moveTo(0,-1);ctx.quadraticCurveTo(0,0,.8,0);
       ctx.quadraticCurveTo(0,0,0,1);ctx.quadraticCurveTo(0,0,-.8,0);
@@ -32,7 +34,7 @@ window.addEventListener('resize',()=>{
   clearTimeout(resizing);resizing=setTimeout(stars,220);
 });
 for(let i=0;i<(innerWidth>700?24:15);i++){
-  const rand=Math.random,t=16+rand()*19,z=9+rand()*16;
+  const rand=Math.random,t=23+rand()*18,z=9+rand()*16;
   const heart=document.createElementNS('http://www.w3.org/2000/svg','svg');
   heart.innerHTML='<use href="#love"/>';
   heart.style.cssText='left:'+rand()*98+'%;width:'+z+'px;height:'+z+'px;--a:'+(.16+rand()*.32)+';--d:-'+t*rand()+'s;--t:'+t+'s;--x:'+(rand()*66-33)+'px;--y:'+rand()*100+'%';
@@ -45,10 +47,10 @@ const flakeCount=Math.min(40,Math.max(16,Math.round(innerWidth/23)));
 for(let i=0;i<flakeCount;i++){
   const flake=document.createElement('i'),r=Math.random;
   const x=(i+r())*100/flakeCount;
-  const size=1.5+2.2*r(),duration=13+r()*14;
+  const size=1.6+1.9*r(),duration=19+r()*14;
   const opacity=(.35+.47*r())*(x>25&&x<75 ? .52 : 1);
-  flake.style.cssText='left:'+x+'%;width:'+size+'px;height:'+size+'px;--drift:'+(r()*58-29)+'px;--fall:'+duration+'s;--start:-'+r()*duration+'s;opacity:'+opacity;
-  flakes.append(flake);
+  flake.style.cssText='left:'+x+'%;width:'+size+'px;height:'+size+'px;--drift:'+(10+r()*15)+'px;--sway:'+(4.5+r()*4)+'s;--fall:'+duration+'s;--start:-'+r()*duration+'s;opacity:'+opacity;
+  flake.append(document.createElement('b'));flakes.append(flake);
 }
 const un64=str=>Uint8Array.from(atob(str),ch=>ch.charCodeAt(0));
 const secret=location.hash.slice(1);
@@ -87,12 +89,11 @@ async function digit(n){
     if(!motion.matches)by('dots').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:130,iterations:2});
   }finally{pin='';busy=false;dots()}
   if(!data)return;
-  by('name').textContent=data.name;by('since').textContent=data.date.split('-')[0]+' — ∞';
+  by('since').textContent=data.date.split('-')[0]+' — ∞';
   $('footer span').textContent=data.sign;
   $('blockquote').textContent=data.quote;
   paragraphs(paper,data.greeting);paragraphs(by('letter'),data.letter);
   by('letter').insertAdjacentHTML('beforeend',icon('love'));
-  by('initial').textContent=data.name.slice(0,1);
   restore();
   depart(gate,showCard);
 }
@@ -111,7 +112,7 @@ function depart(el,after){
   if(leaving)return;
   if(motion.matches||!el.animate){el.hidden=true;after();return}
   leaving=true;
-  const anim=el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-8px)'}],{duration:285,easing:'cubic-bezier(.36,0,.7,1)',fill:'forwards'});
+  const anim=el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-6px)'}],{duration:355,easing:'cubic-bezier(.36,0,.62,1)',fill:'forwards'});
   anim.finished.catch(()=>{}).then(()=>{el.hidden=true;anim.cancel();leaving=false;after()});
 }
 const flap=$('.flap'),inside=$('.inside'),stamp=$('.stamp');
@@ -170,7 +171,7 @@ function finish(e){
   if(e.type==='pointerup'&&(tap||progress>.22))openCard();
   else glide(0);
 }
-leaf.onpointerup=leaf.onpointercancel=finish;
+leaf.onpointerup=leaf.onpointercancel=leaf.onlostpointercapture=finish;
 leaf.onclick=e=>{if(e.detail===0)openCard()};
 by('book').addEventListener('wheel',e=>{if(!opened&&Math.max(e.deltaY,e.deltaX)>5)openCard()},{passive:true});
 let album={photos:[],messages:[],cover:0}, kind='photos',pos=0;
@@ -192,8 +193,15 @@ function show(name){
 }
 all('nav button').forEach(el=>el.onclick=()=>show(el.dataset.open));
 by('settings').onclick=()=>show('editor');by('cover').onclick=()=>show('photos');
-by('dismiss').onclick=()=>panel.close();
-panel.onclick=e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close()}};
+function closePanel(){
+  if(!panel.open||panel.classList.contains('leaving'))return;
+  if(motion.matches){panel.close();return}
+  panel.classList.add('leaving');
+  setTimeout(()=>{panel.close();panel.classList.remove('leaving')},300);
+}
+panel.oncancel=e=>{e.preventDefault();closePanel()};
+by('dismiss').onclick=closePanel;
+panel.onclick=e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePanel()}};
 function portrait(){
   const src=album.photos[album.cover];
   const img=$('#cover img'),button=by('cover');
@@ -212,17 +220,35 @@ function buildStrip(){
     button.append(img);button.onclick=()=>{pos=i;picture()};return button;
   }));
 }
+let pendingSlide=0,previousSlide;
+function switchSlide(src,description){
+  const token=++pendingSlide;
+  if(motion.matches||!slide.src||!slide.decode||slide.src===src){
+    slide.alt=description;slide.src=src;return;
+  }
+  const next=new Image();next.decoding='async';next.src=src;
+  next.decode().catch(()=>{}).then(()=>{
+    if(token!==pendingSlide)return;
+    previousSlide?.remove();
+    const old=slide.cloneNode(false);old.removeAttribute('id');old.alt='';
+    old.className='previous-slide';old.setAttribute('aria-hidden','true');
+    previousSlide=old;
+    stage.append(old);
+    slide.alt=description;slide.src=src;
+    const dissolve=old.animate([{opacity:1},{opacity:0}],{duration:460,easing:'cubic-bezier(.35,0,.35,1)',fill:'forwards'});
+    dissolve.finished.catch(()=>{}).then(()=>{old.remove();if(previousSlide===old)previousSlide=null});
+  });
+}
 function picture(){
   all('#strip button').forEach((el,i)=>{
     el.setAttribute('aria-current',String(i===pos));
     if(i===pos)requestAnimationFrame(()=>{if(el.isConnected)by('strip').scrollTo({left:el.offsetLeft-by('strip').offsetLeft-by('strip').clientWidth/2+el.clientWidth/2,behavior:motion.matches?'instant':'smooth'})});
   });
   stage.classList.remove('zoom');const pics=album[kind];
-  slide.src=pics[pos];slide.alt=menus[kind]+' · '+(pos+1);
+  switchSlide(pics[pos],menus[kind]+' · '+(pos+1));
   by('count').textContent=(pos+1)+' / '+pics.length;
   by('makeCover').hidden=kind!=='photos';by('makeCover').textContent=album.cover===pos?'На обложке ♡':'Сделать обложкой';
   by('prev').disabled=by('forward').disabled=pics.length<2;
-  if(!motion.matches)slide.animate([{opacity:.52,transform:'scale(.994)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
 }
 function move(dir){const n=album[kind].length;if(n){pos=(pos+n+dir)%n;picture()}}
 by('prev').onclick=()=>move(-1);by('forward').onclick=()=>move(1);
@@ -238,7 +264,7 @@ stage.onpointerup=e=>{
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;move(dx<0?1:-1)}
   start=null;
 };
-slide.onclick=()=>{if(swiped)return;if(stage.classList.toggle('zoom')){stage.scrollLeft=stage.clientWidth/2;stage.scrollTop=stage.clientHeight/2}};
+slide.onclick=()=>{if(swiped)return;previousSlide?.remove();if(stage.classList.toggle('zoom')){stage.scrollLeft=stage.clientWidth/2;stage.scrollTop=stage.clientHeight/2}};
 // Both a local cache and a shared album contain only authenticated ciphertext.
 const info=by('info');
 async function seal(){

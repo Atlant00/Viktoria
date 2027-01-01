@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://oxincivuxcponxqissca.supabase.co">
 <title>Только для тебя ♡</title>
-<link rel="icon" href="rose.svg"><link rel="preload" href="rose.svg" as="image"><link rel="preload" href="GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
-<script src="app.js?v=5" defer></script>
+<link rel="icon" href="heart-line.svg"><link rel="preload" href="heart-line.svg" as="image"><link rel="preload" href="GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="app.js?v=6" defer></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -26,7 +26,7 @@
 <div id="sky" aria-hidden="true"><canvas></canvas><div id="float"></div><div id="snow"></div><div class="lights left"></div><div class="lights right"></div></div>
 <main>
 <section id="gate">
-<div class="art" aria-hidden="true"><img src="rose.svg" alt="" width="320" height="256" fetchpriority="high"><i></i><i></i></div>
+<div class="art" aria-hidden="true"><img src="heart-line.svg" alt="" width="320" height="256" fetchpriority="high"><i></i><i></i></div>
 <h1>Только для тебя</h1>
 <p id="hint" role="status">Введи пароль</p>
 <div id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -57,14 +57,15 @@
 </div>
 <button id="turn">Потяни вверх или нажми на сердце</button>
 </section>
-<section id="home" hidden>
+<section id="home" hidden aria-label="Главная">
 <div class="tools"><button id="relock" class="round" aria-label="Закрыть сайт"><svg><use href="#lock"/></svg></button><button id="again" aria-label="Снова открыть открытку"><svg><use href="#mail"/></svg> Открытка</button><button class="round" id="settings" aria-label="Альбом и файлы"><svg viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3"/></svg></button></div>
 <div class="portrait">
-<img class="rock r1" alt="" src="crystal.svg">
-<button id="cover" aria-label="Открыть фотографии"><span id="initial" aria-hidden="true"></span><img alt="" decoding="async" hidden></button>
-<img class="rock r2" alt="" src="crystal.svg">
+<button id="cover" aria-label="Открыть фотографии"><span id="mark" aria-hidden="true"></span><img alt="" decoding="async" hidden></button>
 </div>
-<div class="identity"><h1 id="name"></h1><p id="since"></p></div>
+<div class="identity"><svg class="signature" viewBox="0 0 204 48" aria-hidden="true">
+<defs><linearGradient id="thread"><stop stop-color="#ffacc3" stop-opacity="0"/><stop offset=".32" stop-color="#ffc0d1"/><stop offset=".5" stop-color="#fff2ed"/><stop offset=".68" stop-color="#ffc0d1"/><stop offset="1" stop-color="#ffacc3" stop-opacity="0"/></linearGradient></defs>
+<path stroke="url(#thread)" stroke-width="1.7" d="M2 32C34 31 69 21 91 31C107 39 91 47 97 37C104 27 120 25 120 15C120 4 107 4 102 17C101 6 86 5 86 16C86 27 100 35 108 33C138 24 154 26 202 30"/>
+</svg><p id="since"></p></div>
 <div class="flags"><b aria-label="Армения"></b><svg><use href="#love"/></svg><b aria-label="Эстония"></b></div>
 <blockquote></blockquote>
 <nav aria-label="Разделы">
@@ -84,7 +85,7 @@
 <button class="sub" id="makeCover">На обложку</button>
 <button class="sub" id="more">Добавить фото</button>
 </section>
-<section id="blank" hidden><img src="rose.svg" alt=""><p></p><button class="pill" id="add">Выбрать фото</button></section>
+<section id="blank" hidden><img src="heart-line.svg" alt=""><p></p><button class="pill" id="add">Выбрать фото</button></section>
 <section id="letter" hidden></section>
 <section id="editor" hidden>
 <p>Фотографии шифруются на устройстве и автоматически появляются у вас обоих.</p>
