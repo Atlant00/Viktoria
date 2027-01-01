@@ -10,21 +10,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://oxincivuxcponxqissca.supabase.co">
 <title>Только для тебя ♡</title>
 <link rel="icon" href="rose.svg"><link rel="preload" href="rose.svg" as="image"><link rel="preload" href="GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="love" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8.5A5.4 5.4 0 0 1 12 5.8a5.4 5.4 0 0 1 10 2.7C22 14 15 18 12 21Z"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="12" rx="3.5"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 15v2"/></symbol>
 <symbol id="photo" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="4"/><circle cx="8" cy="8.5" r="1.7"/><path d="m3 17 4-4q1-1 2 0l2 2 4.5-5q1-1 2 0l4 4.5"/></symbol>
-<symbol id="words" viewBox="0 0 24 24"><path d="M20 17q2-2 2-6 0-8.5-10-8.5T2 11q0 4 3.5 6.7L4 22l6-2.7q6.5 1 10-2.3Z"/><use href="#love" width="10" height="10" x="7" y="6.3"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="3.2"/><path d="m2 6 7.5 6M22 6l-7.5 6"/><use href="#love" width="8" height="8" x="8" y="10" fill="currentColor"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M9 4.5h11q2 0 2 2v11q0 2-2 2H9q-1 0-2-1L1 12l6-6.5q1-1 2-1Z M11 9l6 6m0-6-6 6"/></symbol>
 </defs></svg>
-<div id="sky" aria-hidden="true"><canvas></canvas><div id="float"></div></div>
+<div id="sky" aria-hidden="true"><canvas></canvas><div id="float"></div><div id="snow"></div><div class="lights left"></div><div class="lights right"></div></div>
 <main>
 <section id="gate">
 <div class="art" aria-hidden="true"><img src="rose.svg" alt="" width="320" height="256" fetchpriority="high"><i></i><i></i></div>
@@ -70,7 +69,6 @@
 <blockquote></blockquote>
 <nav aria-label="Разделы">
 <button data-open="photos"><svg><use href="#photo"/></svg>Фотографии</button>
-<button data-open="messages"><svg><use href="#words"/></svg>Твои слова</button>
 <button data-open="letter"><svg><use href="#mail"/></svg>Для тебя</button>
 </nav>
 <footer><span></span> <svg><use href="#love"/></svg></footer>
@@ -89,10 +87,8 @@
 <section id="blank" hidden><img src="rose.svg" alt=""><p></p><button class="pill" id="add">Выбрать фото</button></section>
 <section id="letter" hidden></section>
 <section id="editor" hidden>
-<p>Фото и скриншоты шифруются на устройстве и автоматически появляются у вас обоих.</p>
-<button class="pick" id="pickAll">Фото и скриншоты вместе</button>
+<p>Фотографии шифруются на устройстве и автоматически появляются у вас обоих.</p>
 <button class="pick" id="pickPhotos">Фотографии</button>
-<button class="pick" id="pickMessages">Твои слова</button>
 
 <p id="info" role="status"></p>
 <button id="save" class="pill">Сохранить копию</button>

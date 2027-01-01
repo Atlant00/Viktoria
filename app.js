@@ -11,7 +11,7 @@ const sky=$('canvas'), ctx=sky.getContext('2d');
 function stars(){
   const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,2,Math.sqrt(6000000/(w*h)));
   sky.width=w*r;sky.height=h*r;ctx.scale(r,r);
-  for(let i=0;i<Math.min(2600,w*h/1130);i++){
+  for(let i=0;i<Math.min(2600,w*h/1680);i++){
     const x=Math.random()*w,y=Math.random()*h;
     ctx.fillStyle='rgba(255,221,231,'+(.12+.7*Math.random())+')';
     ctx.beginPath();ctx.arc(x,y,.19+Math.random()*.72,0,Math.PI*2);ctx.fill();
@@ -31,7 +31,7 @@ window.addEventListener('resize',()=>{
   previousWidth=innerWidth;previousHeight=innerHeight;
   clearTimeout(resizing);resizing=setTimeout(stars,220);
 });
-for(let i=0;i<(innerWidth>700?32:20);i++){
+for(let i=0;i<(innerWidth>700?24:15);i++){
   const rand=Math.random,t=16+rand()*19,z=9+rand()*16;
   const heart=document.createElementNS('http://www.w3.org/2000/svg','svg');
   heart.innerHTML='<use href="#love"/>';
@@ -39,6 +39,17 @@ for(let i=0;i<(innerWidth>700?32:20);i++){
   by('float').append(heart);
 }
 
+// Start the flakes midway through their paths, with a quiet area in the middle.
+const flakes=by('snow');
+const flakeCount=Math.min(40,Math.max(16,Math.round(innerWidth/23)));
+for(let i=0;i<flakeCount;i++){
+  const flake=document.createElement('i'),r=Math.random;
+  const x=(i+r())*100/flakeCount;
+  const size=1.5+2.2*r(),duration=13+r()*14;
+  const opacity=(.35+.47*r())*(x>25&&x<75 ? .52 : 1);
+  flake.style.cssText='left:'+x+'%;width:'+size+'px;height:'+size+'px;--drift:'+(r()*58-29)+'px;--fall:'+duration+'s;--start:-'+r()*duration+'s;opacity:'+opacity;
+  flakes.append(flake);
+}
 const un64=str=>Uint8Array.from(atob(str),ch=>ch.charCodeAt(0));
 const secret=location.hash.slice(1);
 const valid=/^[a-zA-Z0-9_-]{43}$/.test(secret);
@@ -76,7 +87,7 @@ async function digit(n){
     if(!motion.matches)by('dots').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:130,iterations:2});
   }finally{pin='';busy=false;dots()}
   if(!data)return;
-  by('name').textContent=data.name;by('since').textContent=data.date;
+  by('name').textContent=data.name;by('since').textContent=data.date.split('-')[0]+' — ∞';
   $('footer span').textContent=data.sign;
   $('blockquote').textContent=data.quote;
   paragraphs(paper,data.greeting);paragraphs(by('letter'),data.letter);
@@ -163,15 +174,15 @@ leaf.onpointerup=leaf.onpointercancel=finish;
 leaf.onclick=e=>{if(e.detail===0)openCard()};
 by('book').addEventListener('wheel',e=>{if(!opened&&Math.max(e.deltaY,e.deltaX)>5)openCard()},{passive:true});
 let album={photos:[],messages:[],cover:0}, kind='photos',pos=0;
-const menus={photos:'Фотографии',messages:'Твои слова',letter:'Для тебя',editor:'Альбом'};
+const menus={photos:'Фотографии',letter:'Для тебя',editor:'Альбом'};
 function show(name){
   let section=name;
-  if(name==='photos'||name==='messages'){
+  if(name==='photos'){
     kind=name;pos=name==='photos'?album.cover:0;
     section=album[kind].length?'gallery':'blank';
-    by('add').textContent=name==='photos'?'Выбрать фотографии':'Выбрать скриншоты';
+    by('add').textContent='Выбрать фотографии';
     if(section==='gallery'){buildStrip();picture()}
-    else $('#blank p').textContent=name==='photos'?'Фотографии пока не добавлены':'Скриншоты пока не добавлены';
+    else $('#blank p').textContent='Фотографии пока не добавлены';
   }
   if(name==='editor')refresh();
   by('heading').textContent=menus[name];
@@ -194,7 +205,7 @@ function portrait(){
   img.src=src;
 }
 function buildStrip(){
-  by('more').textContent=kind==='photos'?'Добавить фото':'Добавить скриншоты';
+  by('more').textContent='Добавить фото';
   by('strip').replaceChildren(...album[kind].map((src,i)=>{
     const button=document.createElement('button'),img=new Image();
     button.setAttribute('aria-label',menus[kind]+' '+(i+1));img.alt='';img.src=src;img.loading='lazy';
@@ -299,10 +310,9 @@ function restore(){
   }catch{setStatus('uncached')}
 }
 function refresh(){
-  for(const id of ['pickPhotos','pickMessages','pickAll','add','more','load'])by(id).disabled=!ready||processing;
+  for(const id of ['pickPhotos','add','more','load'])by(id).disabled=!ready||processing;
   by('pickPhotos').textContent='Фотографии · '+album.photos.length+' / '+data.photos.length;
-  by('pickMessages').textContent='Твои слова · '+album.messages.length+' / '+data.words.length;
-  by('save').disabled=!album.photos.length&&!album.messages.length;
+  by('save').disabled=!album.photos.length;
 }
 function readMedia(file){
   return new Promise((resolve,reject)=>{
@@ -313,20 +323,6 @@ function readMedia(file){
       pic.onload=()=>resolve(url);pic.src=url;
     };reader.readAsDataURL(file);
   });
-}
-function matchFile(file,group){
-  const seq=file.name.match(/(?:IMG[_ -]?)?(\d{4})(?!\d)/i)?.[1];
-  return group.findIndex(([name,size])=>size===file.size||seq===name.match(/\d{4}/)?.[0]);
-}
-function splitMedia(list){
-  const photos=[],messages=[];
-  for(const file of list){
-    const j=matchFile(file,data.words),i=matchFile(file,data.photos);
-    if(j>=0)messages.push([j,file]);else if(i>=0)photos.push([i,file]);
-    else throw Error('Имя снимка изменилось. Выбери фото и скриншоты отдельно.');
-  }
-  const sorted=a=>a.sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-  return {photos:sorted(photos),messages:sorted(messages)};
 }
 function choose(type){
   if(processing||!ready)return;
@@ -339,16 +335,14 @@ function choose(type){
       const entries=[];
       if(type==='load'){
         const source=await unseal(list[0]);
-        for(const group of ['photos','messages'])for(const src of source[group])entries.push({kind:group,src});
+        for(const src of source.photos)entries.push({kind:'photos',src});
+        if(!entries.length)throw Error('В копии нет фотографий');
       }else{
         if(list.some(f=>f.size>12000000))throw Error('Размер одного снимка до 12 МБ.');
-        const groups=type==='all'?splitMedia(list):{[type]:list};
-        for(const [section,group] of Object.entries(groups)){
-          for(const f of group){
-            const src=await readMedia(f);
-            entries.push({kind:section,src});
-            info.textContent='Подготовлено '+entries.length+' из '+list.length;
-          }
+        for(const f of list){
+          const src=await readMedia(f);
+          entries.push({kind:'photos',src});
+          info.textContent='Подготовлено '+entries.length+' из '+list.length;
         }
       }
       channel.postMessage({action:'add',list:entries,page:entries[0]?.kind});
@@ -361,9 +355,7 @@ function choose(type){
 }
 by('more').onclick=()=>choose(kind);
 by('add').onclick=()=>choose(kind);
-by('pickAll').onclick=()=>choose('all');
 by('pickPhotos').onclick=()=>choose('photos');
-by('pickMessages').onclick=()=>choose('messages');
 by('load').onclick=()=>choose('load');
 by('save').onclick=async()=>{
   try{
