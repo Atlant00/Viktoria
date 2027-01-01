@@ -1,19 +1,19 @@
 'use strict';
-const box={"salt":"J+HIx1tvSMgUsru2MGFUkw==","iv":"1CHGJdW4Fs67A3f5","data":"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"};
+const box={"salt":"J+HIx1tvSMgUsru2MGFUkw==","iv":"ebwgPCX3/QvYn0wg","data":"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"};
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const by=id=>document.getElementById(id);
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const gate=by('gate'), home=by('home'), card=by('card'), panel=by('panel'), leaf=by('leaf'), turn=by('turn'), paper=by('paper');
-const hint=by('hint'), audio=by('audio'), files=by('files'), stage=by('stage'), slide=by('slide');
+const hint=by('hint'), files=by('files'), stage=by('stage'), slide=by('slide');
 const sky=$('canvas'), ctx=sky.getContext('2d');
 function stars(){
   const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,3);
   sky.width=w*r;sky.height=h*r;ctx.scale(r,r);
   for(let i=0;i<Math.min(2600,w*h/1130);i++){
     const x=Math.random()*w,y=Math.random()*h;
-    ctx.fillStyle='rgba(236,212,255,'+(.12+.7*Math.random())+')';
+    ctx.fillStyle='rgba(255,221,231,'+(.12+.7*Math.random())+')';
     ctx.beginPath();ctx.arc(x,y,.19+Math.random()*.72,0,Math.PI*2);ctx.fill();
     if(i%27===0){
       const size=2+Math.random()*4;
@@ -73,66 +73,84 @@ async function digit(n){
   $('blockquote').textContent=data.quote;
   paragraphs(paper,data.greeting);paragraphs(by('letter'),data.letter);
   by('letter').insertAdjacentHTML('beforeend',icon('love'));
-  gate.hidden=true;showCard();initPlayer();restore();
+  gate.hidden=true;showCard();restore();
 }
 all('#pad button').forEach(btn=>btn.onclick=()=>digit(btn.textContent.trim()||'Backspace'));
 document.addEventListener('keydown',e=>{
   if(!gate.hidden&&/^(\d|Backspace)$/.test(e.key)){e.preventDefault();digit(e.key)}
-  else if(!card.hidden&&['ArrowLeft','ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();turn.click()}
+  else if(!card.hidden&&['ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(e.key)){e.preventDefault();turn.click()}
   else if(panel.open&&!by('gallery').hidden){
     if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);
   }
 });
 by('relock').onclick=()=>location.reload();
 let opened=false,drag,progress=0,settling;
+let frame;
+function fold(p){
+  progress=p;
+  leaf.style.setProperty('--p',p);
+}
+function glide(to){
+  cancelAnimationFrame(frame);
+  if(motion.matches)return fold(to);
+  const from=progress,start=performance.now();
+  function animate(now){
+    const t=Math.max(0,Math.min(1,(now-start)/430));
+    fold(from+(to-from)*(1-(1-t)**3));
+    if(t<1)frame=requestAnimationFrame(animate);
+  }
+  frame=requestAnimationFrame(animate);
+}
 function showCard(){
   clearTimeout(settling);home.hidden=true;card.hidden=false;opened=false;
   card.classList.remove('open');paper.inert=true;paper.scrollTop=0;paper.setAttribute('aria-hidden','true');
-  leaf.style.transition='none';leaf.style.transform='rotateY(0deg)';leaf.inert=false;
+  cancelAnimationFrame(frame);fold(0);leaf.inert=false;
+  $('.address').textContent=data.name.replace(/я$/,'е');
   leaf.setAttribute('aria-expanded','false');turn.classList.remove('ready');
-  turn.textContent='Листай влево или нажми на сердце';turn.disabled=false;
-  void leaf.offsetWidth;leaf.style.transition='';leaf.focus({preventScroll:true});
+  turn.textContent='Потяни вверх или нажми на сердце';turn.disabled=false;
+  leaf.focus({preventScroll:true});
 }
 by('again').onclick=showCard;
 function openCard(){
   if(opened)return;
   opened=true;drag=null;card.classList.add('open');leaf.style.transition='';
-  leaf.style.transform='rotateY(-168deg)';leaf.setAttribute('aria-expanded','true');
+  glide(1);leaf.setAttribute('aria-expanded','true');
   leaf.inert=true;turn.disabled=true;
   settling=setTimeout(()=>{
     paper.inert=false;paper.removeAttribute('aria-hidden');paper.focus({preventScroll:true});
     turn.textContent='Дальше  ♡';turn.disabled=false;turn.classList.add('ready');
-  },motion.matches?0:700);
+  },motion.matches?0:1080);
 }
 turn.onclick=()=>{if(!opened)return openCard();card.hidden=true;home.hidden=false;window.scrollTo(0,0)};
 leaf.onpointerdown=e=>{
   if(opened||e.button!==0||drag)return;
-  drag={x:e.clientX,y:e.clientY,id:e.pointerId};progress=0;
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId};cancelAnimationFrame(frame);progress=0;
   leaf.setPointerCapture(e.pointerId);leaf.style.transition='none';
 };
 leaf.onpointermove=e=>{
   if(e.pointerId!==drag?.id)return;
   progress=Math.max(0,Math.min(1,Math.max(drag.x-e.clientX,drag.y-e.clientY)/(by('book').clientWidth*.84)));
-  if(!motion.matches)leaf.style.transform='rotateY('+(-164*progress)+'deg)';
+  if(!motion.matches)fold(progress);
 };
 function finish(e){
   if(drag?.id!==e.pointerId)return;
   const tap=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<9;
   drag=null;leaf.style.transition='';
   if(e.type==='pointerup'&&(tap||progress>.22))openCard();
-  else leaf.style.transform='rotateY(0deg)';
+  else glide(0);
 }
 leaf.onpointerup=leaf.onpointercancel=finish;
 leaf.onclick=e=>{if(e.detail===0)openCard()};
 by('book').addEventListener('wheel',e=>{if(!opened&&Math.max(e.deltaY,e.deltaX)>5)openCard()},{passive:true});
-let album={photos:[],messages:[],music:[null,null,null,null],cover:0}, kind='photos',pos=0;
-const menus={photos:'Фотографии',messages:'Твои слова',music:'Музыка',letter:'Для тебя',editor:'Альбом'};
+let album={photos:[],messages:[],cover:0}, kind='photos',pos=0;
+const menus={photos:'Фотографии',messages:'Твои слова',letter:'Для тебя',editor:'Альбом'};
 function show(name){
   let section=name;
   if(name==='photos'||name==='messages'){
     kind=name;pos=name==='photos'?album.cover:0;
     section=album[kind].length?'gallery':'blank';
-    if(section==='gallery')picture();
+    by('add').textContent=name==='photos'?'Выбрать фотографии':'Выбрать скриншоты';
+    if(section==='gallery'){buildStrip();picture()}
     else $('#blank p').textContent=name==='photos'?'Фотографии пока не добавлены':'Скриншоты пока не добавлены';
   }
   if(name==='editor')refresh();
@@ -149,7 +167,19 @@ function portrait(){
   const src=album.photos[album.cover];
   $('#cover img').src=src||'heart.png';by('cover').classList.toggle('hasPhoto',!!src);
 }
+function buildStrip(){
+  by('more').textContent=kind==='photos'?'Добавить фото':'Добавить скриншоты';
+  by('strip').replaceChildren(...album[kind].map((src,i)=>{
+    const button=document.createElement('button'),img=new Image();
+    button.setAttribute('aria-label',menus[kind]+' '+(i+1));img.alt='';img.src=src;img.loading='lazy';
+    button.append(img);button.onclick=()=>{pos=i;picture()};return button;
+  }));
+}
 function picture(){
+  all('#strip button').forEach((el,i)=>{
+    el.setAttribute('aria-current',String(i===pos));
+    if(i===pos)requestAnimationFrame(()=>{if(el.isConnected)by('strip').scrollTo({left:el.offsetLeft-by('strip').offsetLeft-by('strip').clientWidth/2+el.clientWidth/2,behavior:motion.matches?'instant':'smooth'})});
+  });
   stage.classList.remove('zoom');const pics=album[kind];
   slide.src=pics[pos];slide.alt=menus[kind]+' · '+(pos+1);
   by('count').textContent=(pos+1)+' / '+pics.length;
@@ -169,61 +199,6 @@ stage.onpointerup=e=>{
   start=null;
 };
 slide.onclick=()=>{if(swiped)return;if(stage.classList.toggle('zoom')){stage.scrollLeft=stage.clientWidth/2;stage.scrollTop=stage.clientHeight/2}};
-let current=0;
-function trackInfo(i,has){
-  const btn=document.createElement('button'),txt=document.createElement('span'),who=document.createElement('small');
-  btn.innerHTML=icon(has?'play':'notes');txt.textContent=data.tracks[i][0];who.textContent=data.tracks[i][1];
-  txt.append(who);btn.append(txt);
-  btn.onclick=()=>{if(current!==i)selectSong(i);if(album.music[i])togglePlay()};
-  return btn;
-}
-function initPlayer(){
-  by('tracks').replaceChildren(...data.tracks.map((_,i)=>trackInfo(i,!!album.music[i])));
-  selectSong(Math.max(0,album.music.findIndex(Boolean)));
-}
-function selectSong(i){
-  audio.pause();current=i;let clip=album.music[i];
-  if(clip)audio.src=clip;else audio.removeAttribute('src');
-  audio.load();by('seek').value=0;
-  by('now').textContent=data.tracks[i][0];by('artist').textContent=data.tracks[i][1];
-  by('toggle').disabled=by('seek').disabled=!clip;
-  by('playerNote').textContent=clip?'':'Отрывок пока не добавлен';
-  by('duration').textContent=by('elapsed').textContent='0:00';
-  all('#tracks button').forEach((el,j)=>el.setAttribute('aria-current',String(i===j)));
-  playback();
-}
-function playback(){
-  const playing=!audio.paused;
-  by('music').classList.toggle('playing',playing);
-  by('toggle').innerHTML=icon(playing?'pause':'play');
-  by('toggle').setAttribute('aria-label',playing?'Пауза':'Играть');
-  const nav=$('[data-open="music"]');nav.innerHTML=icon(playing?'pause':'notes')+(playing?'Пауза':'Музыка');
-  nav.onclick=()=>playing?audio.pause():show('music');
-}
-function togglePlay(){
-  if(!album.music[current])return;
-  if(audio.paused)audio.play().catch(()=>{by('playerNote').textContent='Не удалось воспроизвести. Выбери MP3, WAV или M4A.'});
-  else audio.pause();
-}
-function skip(d){
-  const keep=!audio.paused||audio.ended,any=album.music.some(Boolean);
-  let i=current;do{i=(i+4+d)%4}while(any&&!album.music[i]);
-  selectSong(i);if(keep&&any)togglePlay();
-}
-by('toggle').onclick=togglePlay;
-by('previous').onclick=()=>skip(-1);by('nextSong').onclick=()=>skip(1);
-audio.onplay=audio.onpause=playback;
-audio.onended=()=>{if(album.music.filter(Boolean).length>1)skip(1)};
-const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
-audio.ontimeupdate=audio.onloadedmetadata=()=>{
-  if(Number.isFinite(audio.duration)&&audio.duration>0){
-    by('elapsed').textContent=time(audio.currentTime);
-    by('duration').textContent=time(audio.duration);
-    by('seek').value=audio.currentTime/audio.duration*1000;
-  }
-};
-by('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*e.target.value/1000};
-
 // Both a local cache and a shared album contain only authenticated ciphertext.
 const info=by('info');
 function cache(mode,blob){
@@ -250,19 +225,19 @@ async function unseal(blob){
   const bytes=new Uint8Array(await blob.arrayBuffer());
   const obj=decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.subarray(12)));
   if(![obj.photos,obj.messages].every(a=>Array.isArray(a)&&a.every(s=>/^data:image\/(png|jpe?g|webp|heic|heif|avif|gif);base64,/i.test(s)))||
-      !Array.isArray(obj.music)||obj.music.length!==4||!obj.music.every(s=>s===null||/^data:audio\/[a-z0-9.+-]+;base64,/i.test(s))||
+
       !Number.isSafeInteger(obj.cover)||obj.cover<0||obj.cover>=Math.max(1,obj.photos.length))throw Error('Неверный формат');
-  return obj;
+  return {photos:obj.photos,messages:obj.messages,cover:obj.cover,updated:obj.updated||0};
 }
 let edited=false;
 async function restore(){
   let local,remote;
   const shared=fetch('album.vika',{cache:'no-store'}).then(r=>r.ok?r.blob():null).then(b=>b?unseal(b):null).catch(()=>null);
   try{const b=await cache('readonly');if(b)local=await unseal(b)}catch{}
-  if(local&&!edited){album=local;portrait();initPlayer()}
+  if(local&&!edited){album=local;portrait();}
   remote=await shared;
   if(!edited&&remote&&(!local||remote.updated>local.updated)){
-    album=remote;portrait();initPlayer();if(panel.open)show('editor');
+    album=remote;portrait();if(panel.open&&(!by('gallery').hidden||!by('blank').hidden))show(kind);
   }
 }
 async function storeAlbum(){
@@ -273,21 +248,13 @@ async function storeAlbum(){
 function refresh(){
   by('pickPhotos').textContent='Фотографии · '+album.photos.length+' / '+data.photos.length;
   by('pickMessages').textContent='Твои слова · '+album.messages.length+' / '+data.words.length;
-  by('songPick').replaceChildren(...data.tracks.map(([name],i)=>{
-    const btn=document.createElement('button');btn.className='pick';btn.textContent=(album.music[i]?'✓ ':'＋ ')+name;
-    btn.onclick=()=>choose('music',i);return btn;
-  }));
-  by('save').disabled=!album.photos.length&&!album.messages.length&&!album.music.some(Boolean);
+  by('save').disabled=!album.photos.length&&!album.messages.length;
 }
-function readMedia(file,type){
+function readMedia(file){
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();reader.onerror=()=>reject(Error('Не удалось прочитать файл'));
     reader.onload=()=>{
       let url=reader.result;
-      if(type==='music'){
-        if(!/^data:audio\//i.test(url))url=url.replace(/^data:[^;]*;/,'data:audio/mp4;');
-        return resolve(url);
-      }
       const pic=new Image();pic.onerror=()=>reject(Error('Выбери изображения JPEG, WebP или PNG.'));
       pic.onload=()=>resolve(url);pic.src=url;
     };reader.readAsDataURL(file);
@@ -307,38 +274,37 @@ function splitMedia(list){
   const sorted=a=>a.sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
   return {photos:sorted(photos),messages:sorted(messages)};
 }
-function choose(type,index){
+function choose(type,append=false){
   files.value='';files.multiple=['photos','messages','all'].includes(type);
-  files.accept=type==='load'?'.vika,application/octet-stream':type==='music'?'audio/*,.m4a,.mp3,.wav':'image/*';
+  files.accept=type==='load'?'.vika,application/octet-stream':'image/*';
   files.onchange=async()=>{
     const list=[...files.files];if(!list.length)return;
     show('editor');info.textContent='Читаю файлы…';
     try{
       if(type==='load')album=await unseal(list[0]);
       else{
-        const next={...album,music:album.music.slice()};
+        const next={...album};
         if(list.reduce((s,f)=>s+f.size,0)>65*1024*1024)throw Error('Выбери файлы общим размером до 65 МБ.');
-        if(type==='music')next.music[index]=await readMedia(list[0],type);
-        else{
+        {
           const groups=type==='all'?splitMedia(list):{[type]:list};
           for(const [section,group] of Object.entries(groups)){
             if(!group.length)continue;
-            next[section]=[];
-            for(const f of group)next[section].push(await readMedia(f,type));
-            if(section==='photos')next.cover=0;
+            next[section]=append?[...album[section]]:[];
+            for(const f of group)next[section].push(await readMedia(f));
+            if(!append&&section==='photos')next.cover=0;
           }
         }
         if(JSON.stringify(next).length>90*1024*1024)throw Error('Слишком большой альбом. Выбери файлы меньшего размера.');
         album=next;
       }
-      portrait();initPlayer();refresh();await storeAlbum();
-      if(type==='music'){selectSong(index);show('music')}
+      portrait();refresh();await storeAlbum();
+      if(type==='all'&&album.photos.length)show('photos');
       if(type==='photos'||type==='messages')show(type);
     }catch(err){info.textContent=type==='load'?'Не удалось открыть этот альбом. Проверь файл и личную ссылку.':err.message}
   };
   files.click();
 }
-by('addSong').onclick=()=>choose('music',current);
+by('more').onclick=()=>choose(kind,true);
 by('add').onclick=()=>choose(kind);
 by('pickAll').onclick=()=>choose('all');
 by('pickPhotos').onclick=()=>choose('photos');
