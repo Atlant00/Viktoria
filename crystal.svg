@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 144">
+<defs>
+<linearGradient id="glass" x2=".28" y2="1"><stop stop-color="#fff5ed"/><stop offset=".26" stop-color="#ed95b1"/><stop offset=".6" stop-color="#98355e"/><stop offset="1" stop-color="#360f2b"/></linearGradient>
+<linearGradient id="shine"><stop stop-color="#fffaf5"/><stop offset=".47" stop-color="#f8b2c9"/><stop offset=".73" stop-color="#d25385"/><stop offset="1" stop-color="#783151"/></linearGradient>
+<g id="point" stroke="#ffe0db" stroke-width=".58" stroke-linejoin="round">
+<path fill="url(#glass)" d="M0 0L17 25 15 112 4 120 -13 108 -17 29Z"/>
+<path fill="url(#shine)" d="M0 0L-3 20 -17 29ZM0 0L17 25 10 34 -3 20Z"/>
+<path fill="#fff4e9" opacity=".62" d="M-17 29L-3 20 -11 99Z"/>
+<path fill="#ffb5ce" opacity=".38" d="M-3 20L10 34 8 103 3 116Z"/>
+<path fill="#71194d" opacity=".66" d="M17 25L15 112 8 102 10 34Z"/>
+<path fill="#ffc9d3" opacity=".65" d="M-15 58L9 43 -2 65ZM-9 96L10 76 8 101Z"/>
+<path fill="none" d="M-16 46L9 36M-14 84L15 69M-14 82L16 66"/>
+</g></defs>
+<use href="#point" transform="translate(15 40) rotate(-23) scale(.8)"/>
+<use href="#point" transform="translate(81 3) rotate(13)"/>
+<use href="#point" transform="translate(110 63) rotate(35) scale(.69)"/>
+<use href="#point" transform="translate(49 61) rotate(-7) scale(.64)"/>
+<use href="#point" transform="translate(13 87) rotate(-43) scale(.49)"/>
+<use href="#point" transform="translate(85 97) rotate(24) scale(.4)"/>
+<path d="M74 21L76 30 85 32 76 33 74 42 73 33 64 32 73 30Z" fill="#fffaf1"/></svg>

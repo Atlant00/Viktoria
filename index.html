@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://oxincivuxcponxqissca.supabase.co">
 <title>Только для тебя ♡</title>
-<link rel="icon" href="heart.png"><link rel="apple-touch-icon" href="heart.png">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="app.js?v=3" defer></script>
+<link rel="icon" href="rose.svg"><link rel="preload" href="rose.svg" as="image"><link rel="preload" href="GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="app.js?v=4" defer></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -27,7 +27,7 @@
 <div id="sky" aria-hidden="true"><canvas></canvas><div id="float"></div></div>
 <main>
 <section id="gate">
-<div class="art"><img src="heart.png" alt="" fetchpriority="high"></div>
+<div class="art" aria-hidden="true"><img src="rose.svg" alt="" width="320" height="256" fetchpriority="high"><i></i><i></i></div>
 <h1>Только для тебя</h1>
 <p id="hint" role="status">Введи пароль</p>
 <div id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -61,11 +61,11 @@
 <section id="home" hidden>
 <div class="tools"><button id="relock" class="round" aria-label="Закрыть сайт"><svg><use href="#lock"/></svg></button><button id="again" aria-label="Снова открыть открытку"><svg><use href="#mail"/></svg> Открытка</button><button class="round" id="settings" aria-label="Альбом и файлы"><svg viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3"/></svg></button></div>
 <div class="portrait">
-<img class="rock r1" alt="" src="amethyst.png">
-<button id="cover" aria-label="Открыть фотографии"><img alt="" src="heart.png"></button>
-<img class="rock r2" alt="" src="amethyst.png">
+<img class="rock r1" alt="" src="crystal.svg">
+<button id="cover" aria-label="Открыть фотографии"><span id="initial" aria-hidden="true"></span><img alt="" decoding="async" hidden></button>
+<img class="rock r2" alt="" src="crystal.svg">
 </div>
-<h1 id="name"></h1>
+<div class="identity"><h1 id="name"></h1><p id="since"></p></div>
 <div class="flags"><b aria-label="Армения"></b><svg><use href="#love"/></svg><b aria-label="Эстония"></b></div>
 <blockquote></blockquote>
 <nav aria-label="Разделы">
@@ -86,19 +86,20 @@
 <button class="sub" id="makeCover">На обложку</button>
 <button class="sub" id="more">Добавить фото</button>
 </section>
-<section id="blank" hidden><img src="heart.png" alt=""><p></p><button class="pill" id="add">Выбрать фото</button></section>
+<section id="blank" hidden><img src="rose.svg" alt=""><p></p><button class="pill" id="add">Выбрать фото</button></section>
 <section id="letter" hidden></section>
 <section id="editor" hidden>
-<p>Фотографии и скриншоты шифруются на этом устройстве.</p>
+<p>Фото и скриншоты шифруются на устройстве и автоматически появляются у вас обоих.</p>
 <button class="pick" id="pickAll">Фото и скриншоты вместе</button>
 <button class="pick" id="pickPhotos">Фотографии</button>
 <button class="pick" id="pickMessages">Твои слова</button>
 
 <p id="info" role="status"></p>
-<button id="save" class="pill">Сохранить album.vika</button>
-<button id="load" class="sub">Открыть album.vika</button>
-<p>Чтобы Вика увидела снимки, сохрани album.vika и <a href="https://github.com/Atlant00/Viktoria/upload/main" target="_blank" rel="noopener noreferrer">загрузи его в GitHub</a>. Загружай только зашифрованный файл. Ещё можно передать его лично и открыть здесь.</p>
+<button id="save" class="pill">Сохранить копию</button>
+<button id="load" class="sub">Добавить из копии</button>
+<p>Резервную копию можно сохранить на телефоне. Для синхронизации она не нужна.</p>
 </section>
+<div class="sync" role="status"><span id="syncText">Подключаю альбом…</span> <button id="retry" hidden>Повторить</button></div>
 </div>
 </dialog>
 <input type="file" id="files" hidden>
